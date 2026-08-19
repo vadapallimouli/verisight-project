@@ -1,0 +1,560 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 0 32px;
+    background: transparent;
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background: #080A12;
+    border-radius: 48px;
+    border: 2px solid #1C1F2E;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .orb1 {
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #7B5EF6 0%, transparent 70%);
+    opacity: 0.13;
+    top: -80px; left: 55px;
+    pointer-events: none;
+  }
+  .orb2 {
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #B8A9FF 0%, transparent 70%);
+    opacity: 0.09;
+    bottom: 140px; right: -30px;
+    pointer-events: none;
+  }
+
+  .status-bar {
+    width: 100%;
+    padding: 16px 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .status-time {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .status-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .status-icons span {
+    display: block;
+    background: #8B8FA8;
+    border-radius: 2px;
+  }
+
+  .logo-section {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-glow {
+    position: absolute;
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #7B5EF6 0%, transparent 70%);
+    opacity: 0.35;
+    top: -12px; left: -12px;
+  }
+
+  .logo-box {
+    width: 64px; height: 64px;
+    background: #1C1F2E;
+    border: 1px solid #252840;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .logo-svg {
+    width: 34px; height: 34px;
+  }
+
+  .app-name {
+    margin-top: 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .tagline {
+    margin-top: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+    line-height: 1.45;
+    max-width: 280px;
+  }
+
+  .underline-accent {
+    margin-top: 10px;
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(to right, #7B5EF6, transparent);
+    border-radius: 2px;
+  }
+
+  .hero-area {
+    margin-top: 36px;
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-outer {
+    position: absolute;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid #252840;
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+  .ring-mid {
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(123, 94, 246, 0.35);
+    animation: pulse-ring 3s ease-in-out infinite 0.5s;
+  }
+  .ring-inner {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: #131520;
+    border: 1.5px solid #7B5EF6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-line {
+    position: absolute;
+    width: 100%; height: 1.5px;
+    background: linear-gradient(to right, transparent, #00E5FF, transparent);
+    animation: scan 2s linear infinite;
+    top: 0;
+  }
+  .face-icon {
+    opacity: 0.6;
+  }
+
+  .bracket {
+    position: absolute;
+    width: 18px; height: 18px;
+    border-color: #7B5EF6;
+    border-style: solid;
+  }
+  .br-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+  .br-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-radius: 0 3px 0 0; }
+  .br-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-radius: 0 0 0 3px; }
+  .br-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-radius: 0 0 3px 0; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+  }
+  @keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  .trust-row {
+    margin-top: 32px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: nowrap;
+    z-index: 2;
+    position: relative;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1C1F2E;
+    border: 1px solid #252840;
+    border-radius: 100px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .trust-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #22D48A;
+    flex-shrink: 0;
+  }
+  .trust-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #8B8FA8;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .bottom-section {
+    margin-top: auto;
+    padding: 32px 24px 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-primary {
+    width: 100%;
+    height: 56px;
+    background: #7B5EF6;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+    box-shadow: 0 8px 28px rgba(123, 94, 246, 0.38);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary:hover { background: #6347E0; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .signin-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #8B8FA8;
+    text-align: center;
+  }
+  .signin-link a {
+    color: #7B5EF6;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Screen 2 overlay */
+  .screen2 {
+    position: absolute;
+    inset: 0;
+    background: #080A12;
+    border-radius: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 40px 24px;
+  }
+  .screen2.active {
+    transform: translateX(0);
+  }
+  .s2-orb {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #7B5EF6 0%, transparent 70%);
+    opacity: 0.1;
+    top: -40px; right: -20px;
+    pointer-events: none;
+  }
+  .s2-back {
+    position: absolute;
+    top: 56px; left: 24px;
+    background: none;
+    border: 1px solid #252840;
+    border-radius: 10px;
+    color: #8B8FA8;
+    width: 38px; height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 2;
+  }
+  .s2-back:hover { border-color: #7B5EF6; color: #fff; }
+  .s2-step {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7B5EF6;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .s2-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .s2-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #8B8FA8;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 280px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .s2-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8B8FA8;
+    letter-spacing: 0.3px;
+  }
+  .field-input {
+    width: 100%;
+    height: 52px;
+    background: #1C1F2E;
+    border: 1px solid #252840;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 0 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-input::placeholder { color: #4A4D60; }
+  .field-input:focus { border-color: #7B5EF6; }
+
+  .s2-continue {
+    width: 100%;
+    height: 56px;
+    background: #7B5EF6;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s, transform 0.15s;
+    box-shadow: 0 8px 28px rgba(123,94,246,0.35);
+    position: relative;
+    z-index: 2;
+  }
+  .s2-continue:hover { background: #6347E0; }
+  .s2-continue:active { transform: scale(0.98); }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #252840;
+  }
+  .dot.active {
+    background: #7B5EF6;
+    width: 20px;
+    border-radius: 3px;
+  }
+</style>
+
+<div class="phone-wrap" role="main">
+  <div class="phone" id="phoneRoot">
+    <div class="orb1"></div>
+    <div class="orb2"></div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <div class="status-icons">
+        <span style="width:15px;height:10px;border-radius:2px;background:#8B8FA8;opacity:0.7;"></span>
+        <span style="width:3px;height:10px;border-radius:1px;background:#8B8FA8;opacity:0.5;"></span>
+        <span style="width:18px;height:10px;border-radius:2px;background:#8B8FA8;opacity:0.7;"></span>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="logo-section">
+      <div style="position:relative;width:64px;height:64px;">
+        <div class="logo-glow"></div>
+        <div class="logo-box">
+          <svg class="logo-svg" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 3L5 8V17C5 23.6 10.4 29.6 17 31C23.6 29.6 29 23.6 29 17V8L17 3Z" stroke="#7B5EF6" stroke-width="1.8" stroke-linejoin="round" fill="rgba(123,94,246,0.1)"/>
+            <ellipse cx="17" cy="17" rx="5" ry="3.5" stroke="#B8A9FF" stroke-width="1.5"/>
+            <circle cx="17" cy="17" r="1.8" fill="#7B5EF6"/>
+            <path d="M10 17C12 13.5 22 13.5 24 17" stroke="#B8A9FF" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="app-name">Veri Sight</div>
+      <div class="tagline">Identity you can trust.<br>Security no one can fake.</div>
+      <div class="underline-accent"></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-area">
+      <div class="ring-outer"></div>
+      <div class="ring-mid"></div>
+      <div class="bracket br-tl"></div>
+      <div class="bracket br-tr"></div>
+      <div class="bracket br-bl"></div>
+      <div class="bracket br-br"></div>
+      <div class="ring-inner">
+        <div class="scan-line"></div>
+        <svg class="face-icon" width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="17" r="8" stroke="#B8A9FF" stroke-width="1.5"/>
+          <path d="M8 38C8 30.3 14.3 24 22 24C29.7 24 36 30.3 36 38" stroke="#B8A9FF" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="18.5" cy="16" r="1.2" fill="#7B5EF6"/>
+          <circle cx="25.5" cy="16" r="1.2" fill="#7B5EF6"/>
+          <path d="M19 20C20 21 22 21 23 20" stroke="#7B5EF6" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="trust-row">
+      <div class="trust-badge">
+        <div class="trust-dot"></div>
+        <span class="trust-label">No Passwords</span>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-dot"></div>
+        <span class="trust-label">Liveness Check</span>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-dot"></div>
+        <span class="trust-label">Deepfake Resistant</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div class="bottom-section">
+      <button class="btn-primary" id="getStartedBtn">Get Started</button>
+      <p class="signin-link">Already have an account? <a href="#" onclick="return false;">Sign in</a></p>
+    </div>
+
+    <!-- SCREEN 2 OVERLAY -->
+    <div class="screen2" id="screen2">
+      <div class="s2-orb"></div>
+      <button class="s2-back" id="backBtn">&#8592;</button>
+
+      <span class="s2-step">Step 1 of 4</span>
+      <h2 class="s2-title">Create your account</h2>
+      <p class="s2-sub">Your details are encrypted end-to-end. We never store passwords.</p>
+
+      <div class="s2-form">
+        <div class="field-group">
+          <label class="field-label">Full name</label>
+          <input class="field-input" type="text" placeholder="Bala Haridasu" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email address</label>
+          <input class="field-input" type="email" placeholder="you@email.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Phone number</label>
+          <input class="field-input" type="tel" placeholder="+91 98765 43210" />
+        </div>
+        <button class="s2-continue">Continue</button>
+      </div>
+
+      <div class="progress-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('getStartedBtn');
+  const screen2 = document.getElementById('screen2');
+  const backBtn = document.getElementById('backBtn');
+
+  btn.addEventListener('click', () => {
+    screen2.classList.add('active');
+  });
+
+  backBtn.addEventListener('click', () => {
+    screen2.classList.remove('active');
+  });
+</script>
